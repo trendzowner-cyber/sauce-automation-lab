@@ -2,7 +2,7 @@
 
 A production-grade UI **and** API test automation framework built with [Playwright](https://playwright.dev) + TypeScript — page object model, custom fixtures, cross-browser matrix, CI pipeline, and failure artifacts (trace / screenshot / video).
 
-[![Playwright Tests](https://github.com/YOUR_USERNAME/sauce-automation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/sauce-automation-lab/actions/workflows/ci.yml)
+[![Playwright Tests](https://github.com/trendzowner-cyber/sauce-automation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/trendzowner-cyber/sauce-automation-lab/actions/workflows/ci.yml)
 [![Playwright](https://img.shields.io/badge/Playwright-45ba4b?logo=playwright&logoColor=white)](https://playwright.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
