@@ -21,9 +21,16 @@ test.describe('Checkout flow', () => {
     await app.checkoutPage.expectOrderCompleted();
   });
 
-  test.each([['firstName'], ['lastName'], ['postalCode']] as const)(
-    'missing %s blocks checkout with a validation error @regression',
-    async (field, { app }) => {
+  // One test per required field — generates three independently reported cases.
+  // Expected messages match the application's actual validation copy.
+  const FIELD_ERRORS = {
+    firstName: 'First Name is required',
+    lastName: 'Last Name is required',
+    postalCode: 'Postal Code is required',
+  } as const;
+
+  for (const field of Object.keys(FIELD_ERRORS) as Array<keyof typeof FIELD_ERRORS>) {
+    test(`missing ${field} blocks checkout with a validation error @regression`, async ({ app }) => {
       await app.inventoryPage.addProductToCart('Sauce Labs Onesie');
       await app.cartPage.goto();
       await app.cartPage.goToCheckout();
@@ -34,9 +41,7 @@ test.describe('Checkout flow', () => {
       await app.checkoutPage.postalCodeInput.fill(customer.postalCode);
       await app.checkoutPage.continueButton.click();
 
-      await app.checkoutPage.expectFormError(
-        field === 'postalCode' ? 'Postal Code is required' : `${field} is required`,
-      );
-    },
-  );
+      await app.checkoutPage.expectFormError(FIELD_ERRORS[field]);
+    });
+  }
 });
