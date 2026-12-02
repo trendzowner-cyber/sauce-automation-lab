@@ -1,0 +1,35 @@
+{
+  "name": "sauce-automation-lab",
+  "version": "1.0.0",
+  "description": "Production-grade UI + API test automation framework built with Playwright (TypeScript)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test tests/api",
+    "test:chromium": "playwright test --project=chromium",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.10.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "playwright",
+    "test-automation",
+    "qa",
+    "e2e-testing",
+    "api-testing",
+    "typescript",
+    "page-object-model"
+  ],
+  "license": "MIT"
+}
